@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lekhu Sahayatri — Composer, Lyricist & Singer</title>
+  <meta name="description" content="Portfolio of Lekhu Sahayatri, a Nepali composer, lyricist, and singer." />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --bg-elevated: #141417;
+      --bg-card: #1a1a1f;
+      --text: #f2efe9;
+      --text-muted: #a8a29e;
+      --accent: #c9a227;          /* warm gold */
+      --accent-soft: rgba(201, 162, 39, 0.15);
+      --crimson: #9b2c2c;         /* subtle Nepal-inspired red */
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 16px;
+      --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* Typography */
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ========== NAV ========== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.25rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background var(--transition), backdrop-filter var(--transition), padding var(--transition);
+    }
+
+    .nav.scrolled {
+      background: rgba(11, 11, 13, 0.85);
+      backdrop-filter: blur(16px);
+      padding: 0.9rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #0b0b0d;
+      padding: 0.55rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201, 162, 39, 0.3);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      width: 28px;
+      height: 20px;
+      position: relative;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background: currentColor;
+      position: absolute;
+      left: 0;
+      transition: var(--transition);
+    }
+
+    .menu-toggle span:nth-child(1) { top: 0; }
+    .menu-toggle span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+    .menu-toggle span:nth-child(3) { bottom: 0; }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 0 2.5rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(155, 44, 44, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 20% 80%, rgba(201, 162, 39, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg, #0b0b0d 0%, #121215 100%);
+      z-index: 0;
+    }
+
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: min(34rem, calc(100% - 560px));
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(3.2rem, 8vw, 5.5rem);
+      line-height: 1.05;
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.35s forwards;
+    }
+
+    .hero h1 .light {
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .hero-sub {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.5s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.65s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0b0d;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(201, 162, 39, 0.35);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .hero-visual {
+      position: absolute;
+      right: 9%;
+      top: calc(50% + 12px);
+      transform: translateY(-50%);
+      width: auto;
+      height: min(82vh, 780px, calc((100vw - 36rem) * 4 / 3));
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeIn 1.2s 0.4s forwards;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      transform-origin: center 30%;
+      animation: heroDrift 18s ease-in-out infinite alternate;
+    }
+
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: none;
+    }
+
+    /* Floating music note decoration */
+    .float-note {
+      position: absolute;
+      font-size: 1.8rem;
+      color: var(--accent);
+      opacity: 0.15;
+      animation: float 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* ========== SECTIONS ========== */
+    section {
+      padding: 7rem 2.5rem;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 3.5rem;
+      max-width: 560px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-weight: 300;
+    }
+
+    /* ========== ABOUT ========== */
+    .about {
+      background: var(--bg-elevated);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 7.5rem 1fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .about-image {
+      width: 7.5rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transform: scale(1.65);
+      transform-origin: center 30%;
+    }
+
+    .about-content h3 {
+      font-size: clamp(1.7rem, 3vw, 2.15rem);
+      line-height: 1.15;
+      margin-bottom: 0.65rem;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 0;
+      font-weight: 300;
+      max-width: 38rem;
+    }
+
+    .about-copy-compact {
+      display: none;
+    }
+
+    /* ========== WORKS ========== */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .work-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .work-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(201, 162, 39, 0.3);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+    }
+
+    .work-cover {
+      aspect-ratio: 16/10;
+      position: relative;
+      overflow: hidden;
+      background: #222;
+    }
+
+    .work-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .work-card:hover .work-cover img {
+      transform: scale(1.08);
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11,11,13,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .work-card:hover .play-overlay {
+      opacity: 1;
+    }
+
+    .play-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #0b0b0d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--transition);
+    }
+
+    .play-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .play-btn svg {
+      width: 22px;
+      height: 22px;
+      margin-left: 3px;
+    }
+
+    .work-info {
+      padding: 1.4rem 1.5rem 1.6rem;
+    }
+
+    .work-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .work-type {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .work-year {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .work-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .work-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ========== LISTEN / PLAYER ========== */
+    .featured-player {
+      background: linear-gradient(135deg, #1a1a1f 0%, #141417 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      margin-top: 3rem;
+      transition: border-color var(--transition);
+    }
+
+    .featured-player:hover {
+      border-color: rgba(201, 162, 39, 0.3);
+    }
+
+    .player-cover {
+      width: 90px;
+      height: 90px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #222;
+    }
+
+    .player-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .player-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .player-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .player-artist {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 0.4rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 35%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 0.3s;
+    }
+
+    .player-time {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .player-controls {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .control-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .control-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .control-btn.play {
+      width: 52px;
+      height: 52px;
+      background: var(--accent);
+      color: #0b0b0d;
+      border: none;
+    }
+
+    .control-btn.play:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(201, 162, 39, 0.3);
+    }
+
+    /* ========== SONG PLAYER ========== */
+    .works-stage {
+      display: grid;
+      grid-template-columns: minmax(280px, 1.15fr) minmax(260px, 0.85fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .stage-screen {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .stage-screen iframe,
+    #song-player {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .now-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .now-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .now-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem;
+      line-height: 1.15;
+    }
+
+    .transport {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .transport button {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .transport button.play {
+      background: var(--accent);
+      color: #0b0b0d;
+      border-color: var(--accent);
+    }
+
+    .song-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .song-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 2.2rem 1fr auto;
+      gap: 0.85rem;
+      align-items: baseline;
+      padding: 0.95rem 0.2rem;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .song-row .num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--text-muted);
+    }
+
+    .song-row .year {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .song-row.active,
+    .song-row.active .num,
+    .song-row.active .year {
+      color: var(--accent);
+    }
+
+    .song-links {
+      display: flex;
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .song-links a {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-bottom: 1px solid transparent;
+    }
+
+    .song-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 800px) {
+      .works-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ========== CONTACT ========== */
+    .contact {
+      text-align: center;
+    }
+
+    .contact .section-header {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+
+    .social-link {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+      color: var(--text-muted);
+    }
+
+    .social-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-3px);
+    }
+
+    .social-link svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .email-cta {
+      margin-top: 3rem;
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--text);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .email-cta:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      padding: 2.5rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(8deg); }
+    }
+
+    @keyframes heroDrift {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 980px) {
+      .hero {
+        min-height: 100svh;
+        min-height: 100dvh;
+        padding: 0;
+        align-items: flex-end;
+      }
+
+      .hero-bg,
+      .float-note,
+      .hero-sub,
+      .about-copy-desktop {
+        display: none;
+      }
+
+      .about-copy-compact {
+        display: block;
+      }
+
+      .hero-visual {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        right: auto;
+        top: 0;
+        transform: none;
+        border-radius: 0;
+        box-shadow: none;
+        opacity: 1;
+        animation: none;
+      }
+
+      .hero-visual img {
+        filter: none;
+        animation: heroDrift 18s ease-in-out infinite alternate;
+      }
+
+      .hero-visual::after {
+        background: linear-gradient(to top, rgba(11, 11, 13, 0.94) 0%, rgba(11, 11, 13, 0.28) 46%, rgba(11, 11, 13, 0.12) 100%);
+      }
+
+      .hero-content {
+        width: 100%;
+        max-width: none;
+        padding: 0 1.25rem 2.25rem;
+      }
+
+      .hero-eyebrow {
+        margin-bottom: 0.55rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(3.4rem, 16vw, 5rem);
+        margin-bottom: 1.15rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 5.25rem 1fr;
+        gap: 1rem;
+      }
+
+      .about-image {
+        width: 5.25rem;
+        max-width: none;
+        margin: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: var(--bg-elevated);
+        flex-direction: column;
+        padding: 6rem 2rem 2rem;
+        gap: 1.5rem;
+        transition: right var(--transition);
+        border-left: 1px solid var(--border);
+      }
+
+      .nav-links.open {
+        right: 0;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+        z-index: 110;
+      }
+
+      .menu-toggle.active span:nth-child(1) {
+        top: 50%;
+        transform: translateY(-50%) rotate(45deg);
+      }
+
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle.active span:nth-child(3) {
+        bottom: 50%;
+        transform: translateY(50%) rotate(-45deg);
+      }
+
+      section {
+        padding: 5rem 1.5rem;
+      }
+
+      .hero {
+        padding: 0;
+      }
+
+      .featured-player {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .player-controls {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="#home" class="logo">Lekhu<span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get in Touch</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="float-note" style="top: 18%; left: 8%; animation-delay: 0s;">♪</div>
+    <div class="float-note" style="top: 65%; left: 12%; animation-delay: 2s; font-size: 1.3rem;">♫</div>
+    <div class="float-note" style="top: 30%; right: 42%; animation-delay: 1s;">♩</div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Composer · Lyricist · Singer</div>
+      <h1>Lekhu <span class="light">Sahayatri</span></h1>
+      <p class="hero-sub">He writes the music, writes the words, and sings them. Film work includes Jatrai Jatra, Timi Sanga, Mangalam, and Gunyo Cholo.</p>
+      <div class="hero-actions">
+        <a href="#works" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Listen
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <img src="images/lekhu-sahayatri-hero.png" alt="Lekhu Sahayatri" />
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image reveal">
+          <img src="images/lekhu-sahayatri-about.jpg" alt="Lekhu Sahayatri" />
+        </div>
+        <div class="about-content reveal">
+          <div class="section-eyebrow">About</div>
+          <h3>Composer, lyricist, and singer.</h3>
+          <p class="about-copy-desktop">
+            Songs written from the music and the words, and sung in his own voice.
+          </p>
+          <p class="about-copy-compact">
+            Lekhu Sahayatri writes the music, writes the words, and sings them.
+            He also writes for film, including Jatrai Jatra, Timi Sanga, Mangalam, and Gunyo Cholo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="works" id="works">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Selected Works</div>
+        <h2>Songs that carry a place inside them.</h2>
+        <p>A short list, not every release.</p>
+      </div>
+
+      <div class="works-stage reveal">
+        <div>
+          <div class="stage-screen">
+            <div id="song-player"></div>
+          </div>
+          <div class="now-line">
+            <div>
+              <div class="now-kicker">Now playing</div>
+              <div class="now-title" id="nowTitle">Mayaki Gajur</div>
+            </div>
+            <div class="transport">
+              <button type="button" id="songPrev" aria-label="Previous song">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+              </button>
+              <button type="button" class="play" id="songToggle" aria-label="Play">
+                <svg id="songToggleIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+              <button type="button" id="songNext" aria-label="Next song">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="song-links">
+            <a id="songWatch" href="https://www.youtube.com/watch?v=CB_FBl1zTbU" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+            <a href="https://open.spotify.com/artist/6xnRSO87t3enMxLgndvmaF" target="_blank" rel="noopener noreferrer">Lekhu on Spotify</a>
+          </div>
+        </div>
+        <ol class="song-list" id="songList">
+          <li><button type="button" class="song-row active" data-video="CB_FBl1zTbU" data-title="Mayaki Gajur"><span class="num">01</span><span>Mayaki Gajur</span><span class="year">2026</span></button></li>
+          <li><button type="button" class="song-row" data-video="Q1m5cvE5EB8" data-title="O Mahadev Timrai Sahara"><span class="num">02</span><span>O Mahadev Timrai Sahara</span><span class="year">2026</span></button></li>
+          <li><button type="button" class="song-row" data-video="bJUvupC1C0M" data-title="Bam Bholey"><span class="num">03</span><span>Bam Bholey</span><span class="year">2026</span></button></li>
+          <li><button type="button" class="song-row" data-video="_n1IsCLSHIE" data-title="Kasturi Sugandha"><span class="num">04</span><span>Kasturi Sugandha</span><span class="year">2025</span></button></li>
+          <li><button type="button" class="song-row" data-video="WY30-ZY7srY" data-title="Pahilo Maya"><span class="num">05</span><span>Pahilo Maya</span><span class="year">2025</span></button></li>
+          <li><button type="button" class="song-row" data-video="m9O7K4vTN8U" data-title="Bhur Bhur"><span class="num">06</span><span>Bhur Bhur</span><span class="year">2025</span></button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Contact</div>
+        <h2>Let’s write the next song together.</h2>
+        <p>
+          For songs, lyrics, film music, and bookings.
+        </p>
+      </div>
+
+      <div class="contact-links reveal">
+        <a href="https://www.facebook.com/sahayatrilekhu" class="social-link" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/sahayatrilekhu/" class="social-link" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@LekhuSahayatri" class="social-link" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186 31.247 31.247 0 000 12.017c0 2.017.184 3.98.502 5.831a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136c.318-1.851.502-3.814.502-5.831s-.184-3.98-.502-5.831zM9.545 15.568V8.465l6.273 3.552-6.273 3.551z"/></svg>
+        </a>
+        <a href="https://open.spotify.com/artist/6xnRSO87t3enMxLgndvmaF" class="social-link" aria-label="Spotify" title="Spotify" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.092-.779-.154-.871-.54-.091-.418.154-.78.54-.872 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.273 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+        </a>
+      </div>
+
+      <a href="mailto:contact@lekhusahayatri.com" class="email-cta reveal">contact@lekhusahayatri.com</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <span>Lekhu Sahayatri</span> · Written in Nepal, heard everywhere.</p>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+
+    // Close menu on link click
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - 120;
+        if (scrollY >= top) current = section.getAttribute('id');
+      });
+      navLinks.querySelectorAll('a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+      });
+    });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => revealObserver.observe(el));
+
+    const songRows = Array.from(document.querySelectorAll('.song-row'));
+    const nowTitle = document.getElementById('nowTitle');
+    const songWatch = document.getElementById('songWatch');
+    const songToggleIcon = document.getElementById('songToggleIcon');
+    const playPath = '<path d="M8 5v14l11-7z"/>';
+    const pausePath = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+    let songIndex = 0;
+    let songPlayer = null;
+
+    function showSong(index) {
+      songIndex = (index + songRows.length) % songRows.length;
+      const row = songRows[songIndex];
+      songRows.forEach((item) => item.classList.toggle('active', item === row));
+      nowTitle.textContent = row.dataset.title;
+      songWatch.href = 'https://www.youtube.com/watch?v=' + row.dataset.video;
+    }
+
+    function setPlaying(playing) {
+      songToggleIcon.innerHTML = playing ? pausePath : playPath;
+      document.getElementById('songToggle').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    }
+
+    function loadSong(index, autoplay) {
+      if (!songRows.length || !songPlayer) return;
+      showSong(index);
+      const id = songRows[songIndex].dataset.video;
+      if (autoplay) songPlayer.loadVideoById(id);
+      else songPlayer.cueVideoById(id);
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      songPlayer = new YT.Player('song-player', {
+        videoId: songRows[0].dataset.video,
+        playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
+        events: {
+          onReady() {
+            songPlayer.cueVideoById(songRows[0].dataset.video);
+          },
+          onStateChange(event) {
+            const playing = event.data === YT.PlayerState.PLAYING;
+            setPlaying(playing);
+            if (event.data === YT.PlayerState.ENDED) loadSong(songIndex + 1, true);
+          }
+        }
+      });
+    };
+
+    songRows.forEach((row, index) => {
+      row.addEventListener('click', () => loadSong(index, true));
+    });
+
+    document.getElementById('songPrev').addEventListener('click', () => loadSong(songIndex - 1, true));
+    document.getElementById('songNext').addEventListener('click', () => loadSong(songIndex + 1, true));
+    document.getElementById('songToggle').addEventListener('click', () => {
+      if (!songPlayer) return;
+      const state = songPlayer.getPlayerState();
+      if (state === YT.PlayerState.PLAYING) songPlayer.pauseVideo();
+      else songPlayer.playVideo();
+    });
+  </script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
